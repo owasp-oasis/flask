@@ -273,12 +273,12 @@ class SessionInterface:
 session_json_serializer = TaggedJSONSerializer()
 
 
-def _lazy_sha1(string: bytes = b"") -> t.Any:
-    """Don't access ``hashlib.sha1`` until runtime. FIPS builds may not include
-    SHA-1, in which case the import and use as a default would fail before the
+def _lazy_sha256(string: bytes = b"") -> t.Any:
+    """Don't access ``hashlib.sha256`` until runtime. FIPS builds may not include
+    SHA-256, in which case the import and use as a default would fail before the
     developer can configure something else.
     """
-    return hashlib.sha1(string)
+    return hashlib.sha256(string)
 
 
 class SecureCookieSessionInterface(SessionInterface):
@@ -289,8 +289,8 @@ class SecureCookieSessionInterface(SessionInterface):
     #: the salt that should be applied on top of the secret key for the
     #: signing of cookie based sessions.
     salt = "cookie-session"
-    #: the hash function to use for the signature.  The default is sha1
-    digest_method = staticmethod(_lazy_sha1)
+    #: the hash function to use for the signature.  The default is sha256
+    digest_method = staticmethod(_lazy_sha256)
     #: the name of the itsdangerous supported key derivation.  The default
     #: is hmac.
     key_derivation = "hmac"
